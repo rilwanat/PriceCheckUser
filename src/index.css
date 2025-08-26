@@ -1,0 +1,28 @@
+/* font section */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+html, body, * {
+    font-family: 'Nunito', sans-serif; /* Set Nunito as default */
+}
+/* font section */
+
+
+
+
+
+@import "tailwindcss";
+
+@theme{
+    --color-theme: #2DFFAD;
+    --color-darkTheme:#134F48;
+    --color-pcText: #0A0D14;
+    --color-pcTextGray: #525866;
+
+    --color-lighterGreen: #F0FDF9;
+    --color-textGreen: #99F6DF;
+    --color-textDarkerGreen: #2CD5B7;
+
+    --color-pcBackgroundGray: #F9F7F4;
+    
+    
+}

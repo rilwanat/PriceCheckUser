@@ -1,0 +1,200 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import logginImg from '../../../assets/images/onboarding/login.jpg';
+import logginImgTwo from '../../../assets/images/svg/logo.svg';
+import LoadingScreen from '../../widgets/LoadingScreen';
+
+import semicircle from '../../../assets/images/semicircle.png';
+import semicircleflip from '../../../assets/images/semicircle-flip.png';
+import girl from '../../../assets/images/girl.png';
+
+
+import MailOutlineIcon from '@mui/icons-material/MailOutline';
+
+import OnboardingNavigation from '../../widgets/OnboardingNavigation';
+
+export default function LoginPage({ 
+    isMobile, isMenuOpen, toggleMenu, closeMenu
+ }) {
+
+  const [email, setEmail] = useState('email@pricecheck24.com');
+  const [password, setPassword] = useState('12345678');
+
+  const [isSignupLoading, setIsSignupLoading] = useState(false);
+  const [isSigninLoading, setIsSigninLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  const [serverResponse, setServerResponse] = useState('');
+
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    navigate('/confirm-token');
+    return;
+
+
+    // setIsSignupLoading(true);
+    // setServerResponse('');
+
+    // const response = await fetch('http://127.0.0.1:8080/signup', {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({ email, password }),
+    // });
+
+    // if (response.ok) {
+    //   const data = await response.json();
+
+    //   // Handle successful sign-in, e.g., store token in local storage
+    //   //console.log(data);
+
+    //   //localStorage.setItem('uid', data.uid);
+    //   //console.log("Signed up as: " + data.message);
+
+    //   // Redirect to home page
+    //   navigate('/home');
+    // } else {
+    //   const errorData = await response.json();
+
+    //   // Handle sign-in error, e.g., display error message
+    //   console.log(errorData.error);
+    //   setServerResponse(errorData.error);
+    // }
+
+    // setIsSignupLoading(false);
+  };
+
+  const forgotPassword = async (e) => {
+    e.preventDefault();
+    navigate('/forgot-password');
+    return;
+  }
+
+  const signUp = async (e) => {
+    e.preventDefault();
+    navigate('/signup');
+    return;
+  }
+
+
+
+
+  return (
+    <div className='text-sm'>
+      {/* <div className="absolute inset-0 ">
+        <img
+          src={stars}
+          alt="Background"
+          className="w-full h-full object-cover"
+        />
+      </div> */}
+
+        <div className='flex'>
+<img
+  src={semicircle}
+  alt="green semicircle"
+  className="absolute bottom-0 -left-50 w-[680px] md:w-[680px] h-auto  -z-10 opacity-60"
+/>
+
+<img
+  src={semicircleflip}
+  alt="green semicircle"
+  className="absolute top-0 left-70 w-[800px] md:w-[800px] h-auto  -z-10 opacity-60"
+/>
+
+
+          <div className='w-full rounded-lg'>
+
+            
+          <div className='grid grid-cols-1 sm:grid-cols-2 h-full sm:h-screen w-full '>
+      
+
+      <div className=' flex flex-col justify-center px-8 py-4'>
+        <form className='bg-white max-w-[480px] w-full  mx-auto  p-8 px-8 rounded-lg  my-8 flex flex-col  justify-center shadow-lg' 
+        onSubmit={handleLogin}
+        >
+          <div >
+          <h2 className='text-4xl text-darkTheme font-bold'>Welcome Back, Login</h2>
+          <p className='text-l text-pcGrayText my-2'>Enter your credentials to access your account</p>
+          <div className='flex flex-col  py-2'>
+            <label className='font-semibold text-darkTheme'>Email Address</label>
+            <input className=' bg-white border-2 border-gray-500 mt-2 p-2 focus' style={{ borderRadius: '4px' }}  
+            type='text' value={email} 
+            onChange={(e) => setEmail(e.target.value)} 
+            />
+          </div>
+          <div className='flex flex-col  py-2'>
+            <label className='font-semibold text-darkTheme'>Password</label>
+            <input className=' bg-white border-2 border-gray-500 mt-2 p-2 focus' style={{ borderRadius: '4px' }}  
+            type='password' value={password} 
+            onChange={(e) => setPassword(e.target.value)} 
+            />
+          </div>
+          <div className='flex justify-between text-gray-400 py-2 cursor-pointer'>
+            <p className='flex items-center'><input className='mr-2' type="checkbox"/> Remember me for 30days</p>
+            <p className='cursor-pointer' onClick={forgotPassword}>Forgot Password</p>
+          </div>
+          <button className='w-full my-5 py-2 bg-darkTheme  text-white font-semibold cursor-pointer' type='submit' 
+          style={{ borderRadius: '8px' }} 
+          disabled={isSigninLoading || isSignupLoading}>{ isSigninLoading ? <LoadingScreen /> : 'Login'}</button>
+          
+          <p className='text-l text-pcGrayText my-2 text-center'>OR</p>
+
+          <button className='w-full  py-2 bg-white border-2 border-gray-500 my-1 cursor-pointer' type='button' 
+          style={{ borderRadius: '8px' }} 
+          disabled={isSignupLoading || isSigninLoading} 
+          // onClick={handleSignup}
+          >
+            { isSignupLoading ? <LoadingScreen /> : 'Log in with Google'}
+          </button>
+          <button className='w-full  py-2 bg-white border-2 border-gray-500 my-1 cursor-pointer' type='button' 
+          style={{ borderRadius: '8px' }} 
+          disabled={isSignupLoading || isSigninLoading} 
+          // onClick={handleSignup}
+          >
+            { isSignupLoading ? <LoadingScreen /> : 'Log in with Apple'}
+          </button>
+          
+
+
+          <div className='flex justify-center text-pcGrayText py-2'>
+            <p className='mr-1'>Are you new here?</p>
+            <p className='cursor-pointer text-darkTheme font-semibold' onClick={signUp}> Create Account</p>
+          </div>
+          
+          
+          <div className='flex justify-center text-gray-400 py-2 text-center text-sm h-1'>
+            <p>{serverResponse}</p>
+          </div>
+          </div>
+
+        </form>
+        
+      </div>
+
+
+      <div className="hidden md:flex flex-col">
+        <div className="relative bg-black w-full h-full max-w-md mx-auto rounded-2xl my-8 shadow-lg overflow-hidden">
+
+          <img src={girl} className="w-full h-full object-cover opacity-80" />
+
+          <div className="absolute inset-0 bg-black opacity-30 rounded-2xl"></div>
+        </div>
+      </div>
+
+
+      
+    </div>
+
+
+          </div>
+        </div> 
+
+
+    </div>
+  );
+}
